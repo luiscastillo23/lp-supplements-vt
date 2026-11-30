@@ -1,66 +1,101 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Play } from 'lucide-react';
-import { HERO_DATA } from '../../constants/siteData';
+import { ASSETS, HERO_DATA } from '../../constants/siteData';
+import { InteractiveModal } from '../../components/ui/InteractiveModal';
 
 export const HeroSection: React.FC = () => {
+  const [storyOpen, setStoryOpen] = useState(false);
+
   return (
     <section
       id="home"
-      className="relative min-h-[92vh] w-full bg-hero-sage overflow-hidden flex flex-col justify-between pt-32 pb-14 px-6 md:px-16"
+      className="relative w-full min-h-[560px] md:min-h-[630px] lg:min-h-[680px] bg-brand-sage overflow-hidden flex items-center"
     >
-      {/* Mossy Branch & Matte Black Supplement Jar Visual Backdrop */}
-      <div className="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden">
-        {/* Diagonal Moss Branch Image */}
+      {/* Full-Bleed Studio Mossy Branch & Frosted Olive Bottle Backdrop */}
+      <div className="absolute inset-0 pointer-events-none select-none">
         <img
-          src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=2000&q=85"
-          alt="Moss covered botanical branch"
-          className="absolute w-[135%] max-w-none h-[85%] object-cover object-center opacity-85 mix-blend-multiply rotate-[-8deg] scale-105"
+          src={ASSETS.heroBackdrop}
+          alt="Frosted dark olive glass supplement jar resting on a moss-covered botanical branch"
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover object-center scale-[1.03]"
         />
+        {/* Subtle left-side editorial legibility scrim preserving the clean studio gray */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-black/15 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/20 to-transparent" />
+      </div>
 
-        {/* Matte Black Supplement Bottle Centerpiece */}
-        <div className="relative z-10 translate-x-4 md:translate-x-10 -translate-y-2 flex flex-col items-center">
-          {/* Jar Cap */}
-          <div className="w-36 md:w-52 h-11 md:h-14 rounded-t-xl bg-gradient-to-r from-[#181B18] via-[#2F352F] to-[#121412] shadow-xl border-b border-black/60 flex justify-between px-2 py-1">
-            {Array.from({ length: 18 }).map((_, i) => (
-              <span key={i} className="w-0.5 h-full bg-white/5 rounded-full" />
-            ))}
-          </div>
-          {/* Jar Neck */}
-          <div className="w-32 md:w-48 h-3 bg-[#121412]" />
-          {/* Jar Body */}
-          <div className="w-44 md:w-64 h-56 md:h-72 rounded-3xl bg-gradient-to-br from-[#2B302B] via-[#181B18] to-[#0D0F0D] shadow-[0_35px_60px_-15px_rgba(0,0,0,0.7)] border border-white/10 relative overflow-hidden">
-            <div className="absolute inset-y-0 left-6 w-10 bg-gradient-to-r from-white/10 to-transparent blur-sm" />
+      {/* Foreground Typography & Controls */}
+      <div className="relative z-10 max-w-5xl mx-auto w-full px-6 md:px-12 pt-28 pb-16 md:pt-36 md:pb-20">
+        <div className="max-w-2xl">
+          <span className="block text-[10px] font-medium uppercase tracking-[0.2em] text-white/90 mb-4 drop-shadow-sm">
+            {HERO_DATA.kicker}
+          </span>
+
+          <h1 className="text-5xl sm:text-6xl md:text-[74px] lg:text-[84px] font-medium text-brand-white tracking-[-0.03em] leading-[1.01] whitespace-pre-line drop-shadow-[0_2px_18px_rgba(0,0,0,0.22)]">
+            {HERO_DATA.headline}
+          </h1>
+
+          {/* Bottom Inline Row: Watch Our Story + Vertical Divider + Subtitle */}
+          <div className="mt-10 md:mt-14 flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-8">
+            <button
+              type="button"
+              onClick={() => setStoryOpen(true)}
+              className="group inline-flex items-center gap-3.5 text-white text-xs font-medium whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-lime rounded-full pr-2"
+            >
+              <span className="w-11 h-11 rounded-full bg-brand-lime text-brand-dark flex items-center justify-center shadow-md transition-transform duration-200 group-hover:scale-105">
+                <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+              </span>
+              <span className="text-[12px] font-normal text-white/95 group-hover:text-brand-lime transition-colors drop-shadow-sm">
+                {HERO_DATA.videoLabel}
+              </span>
+            </button>
+
+            <p className="sm:border-l sm:border-white/30 sm:pl-7 text-[12px] md:text-[13px] text-white/90 max-w-[340px] leading-[1.55] font-normal drop-shadow-[0_1px_8px_rgba(0,0,0,0.3)]">
+              {HERO_DATA.description}
+            </p>
           </div>
         </div>
       </div>
 
-      {/* Main Content Container */}
-      <div className="relative z-20 max-w-6xl mx-auto w-full my-auto pt-12">
-        <span className="block text-[11px] font-semibold uppercase tracking-[0.22em] text-white/90 mb-4">
-          {HERO_DATA.kicker}
-        </span>
-        <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-[82px] font-medium text-brand-white tracking-tight leading-[1.03] whitespace-pre-line max-w-3xl drop-shadow-sm">
-          {HERO_DATA.headline}
-        </h1>
-      </div>
-
-      {/* Bottom Bar */}
-      <div className="relative z-20 max-w-6xl mx-auto w-full pt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-        {/* Left Watch Story Button */}
-        <button className="group inline-flex items-center gap-3.5 text-white text-xs font-medium">
-          <span className="w-11 h-11 rounded-full bg-brand-lime text-brand-dark flex items-center justify-center shadow-md transition-transform group-hover:scale-110">
-            <Play className="w-4 h-4 fill-current ml-0.5" />
-          </span>
-          <span className="tracking-wide text-white/90 group-hover:text-white">
-            {HERO_DATA.videoLabel}
-          </span>
-        </button>
-
-        {/* Center/Right Description */}
-        <p className="text-xs md:text-sm text-white/90 max-w-md leading-relaxed font-normal">
-          {HERO_DATA.description}
-        </p>
-      </div>
+      {/* Watch Our Story Modal */}
+      <InteractiveModal
+        isOpen={storyOpen}
+        onClose={() => setStoryOpen(false)}
+        kicker="ALVÉRA FORMULATION FILM"
+        title="From Wild Botanicals to Clinical Precision"
+      >
+        <div className="space-y-4">
+          <div className="relative rounded-xl overflow-hidden bg-black aspect-video border border-white/10">
+            <img
+              src={ASSETS.heroBackdrop}
+              alt="Alvéra botanical extraction and frosted glass vessel"
+              className="w-full h-full object-cover opacity-80"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex flex-col justify-end p-5">
+              <span className="text-[11px] uppercase tracking-[0.18em] text-brand-lime">
+                02:14 · Botanical Traceability Overview
+              </span>
+              <p className="text-sm text-white/90 mt-1">
+                Every Alvéra capsule is standardized for active compound density, verified by ISO-17025 independent laboratories, and sealed in UV-filtering glass.
+              </p>
+            </div>
+          </div>
+          <div className="grid grid-cols-3 gap-3 text-center pt-1">
+            <div className="rounded-xl bg-white/5 border border-white/10 p-3">
+              <div className="text-lg font-medium text-brand-lime tabular-nums">100%</div>
+              <div className="text-[11px] text-white/65 mt-0.5">Batch Traceable</div>
+            </div>
+            <div className="rounded-xl bg-white/5 border border-white/10 p-3">
+              <div className="text-lg font-medium text-brand-lime tabular-nums">ISO-17025</div>
+              <div className="text-[11px] text-white/65 mt-0.5">Lab Accredited</div>
+            </div>
+            <div className="rounded-xl bg-white/5 border border-white/10 p-3">
+              <div className="text-lg font-medium text-brand-lime tabular-nums">0%</div>
+              <div className="text-[11px] text-white/65 mt-0.5">Synthetic Fillers</div>
+            </div>
+          </div>
+        </div>
+      </InteractiveModal>
     </section>
   );
 };

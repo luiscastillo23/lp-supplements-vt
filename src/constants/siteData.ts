@@ -6,95 +6,165 @@ import {
   ServiceItem,
   TestimonialItem,
   JournalPostItem,
+  SearchableEntry,
 } from '../types';
 
+import heroBackdropImg from '../assets/images/hero_moss_bottle_1796068972568.jpg';
+import whyAlveraCapsulesImg from '../assets/images/why_alvera_capsules_1796068975465.jpg';
+import journalWomanImg from '../assets/images/journal_woman_capsule_1796068976970.jpg';
+import journalHandsImg from '../assets/images/journal_hands_capsules_1796068977617.jpg';
+import journalLeafImg from '../assets/images/journal_leaf_dew_1796068978959.jpg';
+import footerBackdropImg from '../assets/images/footer_moss_driftwood_1796068973997.jpg';
+
+export const ASSETS = {
+  heroBackdrop: heroBackdropImg,
+  whyAlveraCapsules: whyAlveraCapsulesImg,
+  journalWoman: journalWomanImg,
+  journalHands: journalHandsImg,
+  journalLeaf: journalLeafImg,
+  footerBackdrop: footerBackdropImg,
+  offerJarGreen: '/images/offer-jar-green.png',
+  offerJarBlack: '/images/offer-jar-black.png',
+  offerJarClear: '/images/offer-jar-clear.png',
+  mossDivider: '/images/moss-branch-divider.png',
+  testimonialCapsule: '/images/testimonial-capsule.png',
+  avatarHarry: '/images/avatar-harry.png',
+  avatarElena: '/images/avatar-elena.png',
+};
+
 export const NAV_LINKS: NavItem[] = [
-  { label: 'Home', href: '#home', hasDropdown: true },
-  { label: 'Pages', href: '#mission', hasDropdown: true },
-  { label: 'Portfolio', href: '#offers', hasDropdown: true },
-  { label: 'Blog', href: '#journal', hasDropdown: true },
-  { label: 'Shop', href: '#services', hasDropdown: true },
+  {
+    label: 'Home',
+    href: '#home',
+    hasDropdown: true,
+    subItems: [
+      { label: 'Overview', href: '#home' },
+      { label: 'Our Mission', href: '#mission' },
+      { label: 'Why Alvéra', href: '#why-alvera' },
+    ],
+  },
+  {
+    label: 'Pages',
+    href: '#mission',
+    hasDropdown: true,
+    subItems: [
+      { label: 'Mission & Standards', href: '#mission' },
+      { label: 'Client Stories', href: '#testimonials' },
+      { label: 'Contact Us', href: '#footer' },
+    ],
+  },
+  {
+    label: 'Portfolio',
+    href: '#offers',
+    hasDropdown: true,
+    subItems: [
+      { label: 'Daily Essentials', href: '#offers' },
+      { label: 'Targeted Support', href: '#offers' },
+      { label: 'Third-Party Lab', href: '#offers' },
+    ],
+  },
+  {
+    label: 'Blog',
+    href: '#journal',
+    hasDropdown: true,
+    subItems: [
+      { label: 'Wellness Notes', href: '#journal' },
+      { label: 'Clinical Science', href: '#journal' },
+      { label: 'Nutrition Guides', href: '#journal' },
+    ],
+  },
+  {
+    label: 'Shop',
+    href: '#services',
+    hasDropdown: true,
+    subItems: [
+      { label: 'Custom Formulas', href: '#services' },
+      { label: 'Pure Sourcing', href: '#services' },
+      { label: 'Quality Control', href: '#services' },
+    ],
+  },
   { label: 'Contacts', href: '#footer', hasDropdown: false },
 ];
 
 export const HERO_DATA = {
-  kicker: 'TAILORED WELLNESS',
+  kicker: 'PRECISION WELLNESS',
   headline: 'Wellness,\nEngineered with\nPrecision',
   videoLabel: 'Watch Our Story',
   description:
-    'Clinically rooted formulas, cleanly sourced botanicals, verified third-party tested — built for transparency, efficacy, and trust for the long term.',
+    'Clinically dosed formulas made from traceable botanicals — third-party tested, transparently labelled, and built for the long term.',
 };
 
 export const MISSION_DATA = {
   kicker: 'OUR MISSION',
-  headline: 'Our Mission: Clean, Proven Formulas in Every Capsule',
-  copy: 'With roots in botanical science and a focus on clinical evidence, we develop high-purity supplements that support real, measurable wellbeing. From raw ingredient to finished capsule, we cover sourcing, formulation, independent lab testing, and fully transparent labeling — so every dose you take is one you can verify.',
+  headline: 'Our Mission: Clean,\nProven Formulas in\nEvery Capsule',
+  copy: 'With roots in botanical science and a focus on clinical evidence, we develop high-purity supplements that support real, measurable wellbeing. From raw ingredient to finished capsule, we cover sourcing, formulation, independent lab testing, and fully transparent labelling — so every dose you take is one you can verify.',
   watermark: 'From Nature to Formulas . Backed by',
 };
 
+// Exact percentage coordinates measured directly from the 844x218 collage band in the reference video
 export const BUBBLE_COLLAGE_ITEMS: BubbleItem[] = [
   {
     id: 'jar-capsules',
-    src: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=80',
-    alt: 'Open jar with green capsules',
+    src: '/images/bubble-1-jar.png',
+    alt: 'Open frosted green jar spilling botanical capsules',
     shape: 'circle',
-    className: 'w-28 h-28 md:w-44 md:h-44',
+    style: { left: '-1.5%', top: '0%', width: '19.5%', height: '77%' },
   },
   {
-    id: 'green-arch',
-    src: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=600&q=80',
-    alt: 'Botanical moss texture',
+    id: 'green-cells',
+    src: '/images/bubble-2-cells.png',
+    alt: 'Macro botanical chlorophyll cells',
     shape: 'semicircle-top',
-    className: 'w-28 h-16 md:w-44 md:h-24 rounded-t-full',
+    style: { left: '13.4%', top: '70.5%', width: '12.2%', height: '29.5%' },
   },
   {
-    id: 'dropper-hand',
-    src: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=80',
-    alt: 'Hands holding dropper bottle and capsule',
+    id: 'moss-bark',
+    src: '/images/bubble-3-moss.png',
+    alt: 'Natural moss growing on forest bark',
     shape: 'circle',
-    className: 'w-28 h-28 md:w-44 md:h-44',
+    style: { left: '21.1%', top: '23%', width: '8.3%', height: '32%' },
+  },
+  {
+    id: 'woman-eye-capsule',
+    src: '/images/bubble-4-eye.png',
+    alt: 'Woman holding golden botanical softgel capsule near eye',
+    shape: 'semicircle-top',
+    style: { left: '27.5%', top: '42%', width: '18.9%', height: '58%' },
   },
   {
     id: 'leaf-macro',
-    src: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80',
-    alt: 'Macro botanical leaf',
+    src: '/images/bubble-5-leaf.png',
+    alt: 'Macro green leaf covered in morning dew drops',
     shape: 'circle',
-    className: 'w-28 h-28 md:w-40 md:h-40 -mt-10',
+    style: { left: '43.6%', top: '8.5%', width: '12.3%', height: '48%' },
+  },
+  {
+    id: 'hands-oil',
+    src: '/images/bubble-6-hands.png',
+    alt: 'Cupped hands holding golden botanical capsules',
+    shape: 'circle',
+    style: { left: '48.6%', top: '63%', width: '8.3%', height: '32%' },
   },
   {
     id: 'finger-capsule',
-    src: 'https://images.unsplash.com/photo-1550572017-edd951b55104?auto=format&fit=crop&w=600&q=80',
-    alt: 'Fingers holding a green capsule',
-    shape: 'circle',
-    className: 'w-32 h-32 md:w-48 md:h-48',
+    src: '/images/bubble-7-capsule.png',
+    alt: 'Hand holding two-tone olive metallic and clear capsule',
+    shape: 'semicircle-top',
+    style: { left: '58.6%', top: '21%', width: '24.4%', height: '79%' },
   },
   {
     id: 'portrait-man',
-    src: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
+    src: '/images/bubble-8-man.png',
     alt: 'Athletic wellness portrait',
     shape: 'circle',
-    className: 'w-32 h-32 md:w-48 md:h-48',
+    style: { left: '85.8%', top: '1%', width: '16.5%', height: '66%' },
   },
   {
-    id: 'petri-dish',
-    src: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=600&q=80',
-    alt: 'Botanical lab sample',
-    shape: 'semicircle-bottom',
-    className: 'w-24 h-16 md:w-36 md:h-20 rounded-b-full',
-  },
-  {
-    id: 'golden-oil',
-    src: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80',
-    alt: 'Golden oil capsules',
+    id: 'golden-oil-bottom',
+    src: '/images/bubble-9-oil.png',
+    alt: 'Translucent golden oil capsules in palm',
     shape: 'semicircle-top',
-    className: 'w-28 h-16 md:w-44 md:h-24 rounded-t-full',
-  },
-  {
-    id: 'herbal-blend',
-    src: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80',
-    alt: 'Natural green extract',
-    shape: 'circle',
-    className: 'w-24 h-24 md:w-36 md:h-36',
+    style: { left: '86.2%', top: '75%', width: '12.1%', height: '25%' },
   },
 ];
 
@@ -106,7 +176,8 @@ export const WHY_ALVERA_DATA = {
       id: 'clean-ingredients',
       title: 'Clean Ingredients',
       description:
-        'We source pure botanicals from audited growers and verify each batch for purity, potency, and contaminants before it ships.',
+        'We source every botanical from audited growers and verify each batch for purity, potency, and contaminants before it ships.',
+      proofNote: '100% single-origin botanical traceability with zero synthetic fillers or magnesium stearate.',
       iconType: 'clean',
     },
     {
@@ -114,6 +185,7 @@ export const WHY_ALVERA_DATA = {
       title: 'Human-First Approach',
       description:
         'Every formula is built around how people actually live — easy to take, easy to trust, and easy to keep up with daily.',
+      proofNote: 'Delayed-release vegan beadlet capsules engineered for gentle digestion and steady absorption.',
       iconType: 'human',
     },
     {
@@ -121,6 +193,7 @@ export const WHY_ALVERA_DATA = {
       title: 'Research-Led Formulas',
       description:
         'We work with independent labs and published research to bring precision, potency, and proof to every batch.',
+      proofNote: 'ISO-17025 accredited lab certificates published per lot number for heavy metals and active potency.',
       iconType: 'research',
     },
   ] as FeatureItem[],
@@ -136,22 +209,40 @@ export const OFFERS_DATA = {
       number: '01',
       title: 'Daily Essentials\nRange',
       theme: 'dark',
-      image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80',
-      jarTone: 'green',
+      image: ASSETS.offerJarGreen,
+      summary:
+        'Foundational micronutrient and adaptogenic daily complexes designed for cellular resilience and sustained daily energy.',
+      highlights: [
+        'Bioavailable chelated minerals & methylated B-vitamins',
+        '30-day UV-protective frosted dark olive glass vessel',
+        'Zero artificial colors, binders, or proprietary blends',
+      ],
     },
     {
       number: '02',
       title: 'Targeted Support\nBlends',
       theme: 'light',
-      image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80',
-      jarTone: 'black',
+      image: ASSETS.offerJarBlack,
+      summary:
+        'Goal-specific clinical formulations for cognitive clarity, restorative sleep architecture, and metabolic recovery.',
+      highlights: [
+        'Clinically validated standardized botanical extracts',
+        'Time-release micro-granule delivery matrix',
+        'Formulated with independent nutritional biochemists',
+      ],
     },
     {
       number: '03',
       title: 'Third-Party Lab\nTesting',
       theme: 'light',
-      image: 'https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=800&q=80',
-      jarTone: 'clear',
+      image: ASSETS.offerJarClear,
+      summary:
+        'Full lot-level analytical verification covering active ingredient potency, microbial safety, and heavy-metal screening.',
+      highlights: [
+        'ISO-17025 independent analytical lab sign-off',
+        'Public Certificate of Analysis (COA) for every batch',
+        'Stability-verified shelf potency through expiration',
+      ],
     },
   ] as OfferCardItem[],
 };
@@ -163,22 +254,46 @@ export const SERVICES_DATA = {
     {
       number: '(01)',
       title: 'Custom Formulas',
-      description: 'Bespoke clinical formulations tailored to targeted bioavailability and synergy.',
+      description:
+        'Bespoke clinical formulations engineered for optimal bioavailability, synergistic dosing, and clean-label compliance.',
+      deliverables: [
+        'Biochemical synergy & clinical dosage architecture',
+        'Delayed-release beadlet & softgel prototyping',
+        'Full stability and organoleptic validation',
+      ],
     },
     {
       number: '(02)',
       title: 'Pure Sourcing',
-      description: 'Traceable botanical extracts harvested from certified sustainable growers.',
+      description:
+        'Direct-from-grower botanical supply chains audited for soil purity, sustainable harvest timing, and verified active compounds.',
+      deliverables: [
+        'Audited organic & wild-harvested botanical lots',
+        'Full farm-to-facility chain-of-custody logs',
+        'Raw material identity verification via HPLC',
+      ],
     },
     {
       number: '(03)',
       title: 'Lab Testing',
-      description: 'Comprehensive third-party verification for heavy metals, microbes, and active potency.',
+      description:
+        'Comprehensive independent ISO-17025 third-party assays verifying active potency, heavy metals, pesticides, and microbial safety.',
+      deliverables: [
+        'ICP-MS heavy-metal & contaminant screening',
+        'Active botanical marker potency quantification',
+        'Batch-specific scannable COA documentation',
+      ],
     },
     {
       number: '(04)',
       title: 'Quality Control',
-      description: 'cGMP-certified encapsulation with full batch transparency and QR verification.',
+      description:
+        'cGMP-certified encapsulation, cleanroom bottling, and lot-level batch retention guaranteeing consistent purity at scale.',
+      deliverables: [
+        'FDA-registered cGMP cleanroom encapsulation',
+        'UV-shielded frosted glass packaging protocols',
+        '36-month retained sample quality monitoring',
+      ],
     },
   ] as ServiceItem[],
 };
@@ -189,14 +304,21 @@ export const TESTIMONIALS_DATA: TestimonialItem[] = [
     quote: '“From the first bottle, my energy and focus felt genuinely different.”',
     author: 'Harry Oldman',
     role: 'COMPANY CLIENT',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
+    avatar: ASSETS.avatarHarry,
   },
   {
     id: '2',
     quote: '“Clean labels, honest testing — finally a brand I fully trust.”',
     author: 'Elena Rostova',
     role: 'WELLNESS PRACTITIONER',
-    avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80',
+    avatar: ASSETS.avatarElena,
+  },
+  {
+    id: '3',
+    quote: '“Every batch COA is transparent, consistent, and effortless to verify.”',
+    author: 'Marcus Lindqvist',
+    role: 'CLINICAL NUTRITIONIST',
+    avatar: ASSETS.avatarHarry,
   },
 ];
 
@@ -207,34 +329,88 @@ export const JOURNAL_DATA = {
     {
       id: 'post-1',
       category: 'Wellness',
-      date: 'NOVEMBER 23',
+      date: 'NOVEMBER 22',
       title: 'How to Read a Supplement Label',
-      image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80',
+      image: ASSETS.journalWoman,
+      readTime: '4 min read',
+      excerpt:
+        'Learn how to spot proprietary blends, verify standardized extract percentages, and decode clinical daily dosages.',
+      body: [
+        'Supplement labels often conceal sub-therapeutic dosages behind proprietary blends. At Alvéra, every botanical extract is listed individually with its exact milligram weight and standardized active marker.',
+        'Look closely at the form of each nutrient — chelated minerals and methylated B-vitamins offer significantly higher cellular uptake than inexpensive oxide or synthetic salts.',
+        'Finally, check for an accessible batch or lot number tied to an independent ISO-17025 Certificate of Analysis confirming the bottle matches what is printed on the panel.',
+      ],
     },
     {
       id: 'post-2',
       category: 'Science',
-      date: 'NOVEMBER 23',
+      date: 'NOVEMBER 22',
       title: 'The Science Behind Daily Dosing',
-      image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80',
+      image: ASSETS.journalHands,
+      readTime: '5 min read',
+      excerpt:
+        'Why steady micro-granule absorption and consistent daily timing outperform megadose capsules.',
+      body: [
+        'Bioavailability is not only about how much an ingredient weighs on a label — it depends on dissolution kinetics, stomach pH stability, and steady-state plasma curves.',
+        'By encapsulating botanical extracts into sustained-release beadlets paired with lipid carriers where appropriate, daily dosing maintains gentler digestion and higher cellular utilization.',
+        'Clinical literature consistently demonstrates that moderate, bioavailable daily intake over 8–12 weeks produces measurably stronger outcomes than sporadic high-dose regimens.',
+      ],
     },
     {
       id: 'post-3',
       category: 'Nutrition',
-      date: 'NOVEMBER 23',
+      date: 'NOVEMBER 22',
       title: 'Why Third-Party Testing Matters',
-      image: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=800&q=80',
+      image: ASSETS.journalLeaf,
+      readTime: '3 min read',
+      excerpt:
+        'Inside our four-stage independent verification process covering potency, heavy metals, and botanical purity.',
+      body: [
+        'Raw botanicals absorb trace minerals directly from the soil in which they grow, making rigorous contaminant screening non-negotiable for daily supplementation.',
+        'Independent ISO-17025 laboratories evaluate every Alvéra production run using ICP-MS for heavy metals, LC-MS for pesticide residues, and HPLC for active potency confirmation.',
+        'Transparent testing turns trust from a marketing promise into verifiable, lot-by-lot scientific evidence.',
+      ],
     },
   ] as JournalPostItem[],
 };
 
 export const FOOTER_DATA = {
-  tagline: 'Formulated with care. Tested with rigor. Made to be trusted.',
+  tagline: 'Formulated with care. Tested with\nrigor. Made to be trusted.',
   email: 'alvera@mail.com',
-  phone: '+ 1 800 123 46 57',
+  phone: '+1 800 123 46 57',
   socials: ['Instagram', 'Twitter', 'Facebook', 'LinkedIn'],
-  usefulLinks: ['Company', 'Services', 'Features', 'FAQs', 'Getting Started'],
+  usefulLinks: [
+    { label: 'Company', href: '#mission', highlighted: true },
+    { label: 'Services', href: '#services', highlighted: false },
+    { label: 'Features', href: '#why-alvera', highlighted: false },
+    { label: 'FAQs', href: '#offers', highlighted: false },
+    { label: 'Getting Started', href: '#home', highlighted: false },
+  ],
   subscribeText:
-    'Join our newsletter for research notes, new formulas, and members-only offers.',
+    'Join our newsletter for research notes, new formulas, and member-only offers.',
   copyright: '© 2026 Alvéra by WebGeniusLab. All Rights Reserved.',
 };
+
+export const SEARCHABLE_ENTRIES: SearchableEntry[] = [
+  ...OFFERS_DATA.cards.map((c) => ({
+    id: `offer-${c.number}`,
+    category: 'Offer',
+    title: c.title.replace('\n', ' '),
+    description: c.summary,
+    href: '#offers',
+  })),
+  ...SERVICES_DATA.items.map((s) => ({
+    id: `service-${s.number}`,
+    category: 'Service',
+    title: s.title,
+    description: s.description,
+    href: '#services',
+  })),
+  ...JOURNAL_DATA.posts.map((p) => ({
+    id: `journal-${p.id}`,
+    category: `Journal · ${p.category}`,
+    title: p.title,
+    description: p.excerpt,
+    href: '#journal',
+  })),
+];

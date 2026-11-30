@@ -4,18 +4,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        'brand-lime': '#C8F550',
-        'brand-dark': '#141613',
-        'brand-gray': '#F3F4F1',
-        'brand-card-light': '#E8EAE5',
-        'brand-sage': '#9DA69C',
+        'brand-lime': '#D9FD9A',
+        'brand-dark': '#181818',
+        'brand-gray': '#EEEEEE',
+        'brand-card-light': '#EEEEEE',
+        'brand-sage': '#B4B7B5',
         'brand-white': '#FFFFFF',
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
-      },
-      backgroundImage: {
-        'hero-sage': 'linear-gradient(135deg, #B5BEB4 0%, #9DA69C 50%, #7E877D 100%)',
+        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
       },
     },
   },
