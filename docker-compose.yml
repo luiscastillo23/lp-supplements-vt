@@ -1,0 +1,24 @@
+services:
+  alvera-dev:
+    build:
+      context: .
+      target: development
+    container_name: alvera-dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    profiles:
+      - dev
+
+  alvera-prod:
+    build:
+      context: .
+      target: production
+    container_name: alvera-prod
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    profiles:
+      - prod
